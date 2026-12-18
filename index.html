@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MovePack — Moving &amp; Packing Service (Practice Website)</title>
+<meta name="description" content="Practice moving and packing service website with a moving quote calculator, service filter, booking form validation and FAQ accordion. Sample data only.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#">Move<span>Pack</span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav class="main-nav" id="mainNav">
+    <a href="#services">Services</a>
+    <a href="#calculator">Quote Calculator</a>
+    <a href="#process">How It Works</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-small" href="#booking">Book a Move</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Practice website · Sample data</p>
+    <h1>Move home without the headache.</h1>
+    <p>Careful packing, safe transport and friendly movers for homes and offices. Get an instant sample quote below — no phone call needed.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#calculator">Calculate my quote</a>
+      <a class="btn btn-ghost" href="#services">See services</a>
+    </div>
+    <ul class="hero-stats">
+      <li><strong>1,200+</strong><span>sample moves</span></li>
+      <li><strong>4.9/5</strong><span>sample rating</span></li>
+      <li><strong>Same day</strong><span>city moves</span></li>
+    </ul>
+  </div>
+  <div class="hero-card" aria-hidden="true">
+    <div class="box-stack">
+      <div class="box box-a">📦 Fragile</div>
+      <div class="box box-b">📦 Kitchen</div>
+      <div class="box box-c">📦 Books</div>
+    </div>
+    <p>Every box labelled, every item listed.</p>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <h2>Our services</h2>
+  <p class="section-sub">Filter the sample services by the kind of move you are planning.</p>
+  <div class="filter-row" role="group" aria-label="Filter services">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="home">Home</button>
+    <button class="chip" data-filter="office">Office</button>
+    <button class="chip" data-filter="extra">Extras</button>
+  </div>
+  <div class="grid" id="serviceGrid"></div>
+  <p class="empty" id="serviceEmpty" hidden>No services match this filter.</p>
+</section>
+
+<section id="calculator" class="section alt">
+  <h2>Moving quote calculator</h2>
+  <p class="section-sub">Sample prices only, for practice. Adjust the options and the estimate updates instantly.</p>
+  <div class="calc">
+    <form id="calcForm" novalidate>
+      <label>Home size
+        <select id="homeSize">
+          <option value="studio">Studio / 1 room</option>
+          <option value="2bed" selected>2 bedroom home</option>
+          <option value="3bed">3 bedroom home</option>
+          <option value="4bed">4+ bedroom home</option>
+          <option value="office">Small office</option>
+        </select>
+      </label>
+      <label>Distance (km)
+        <input type="number" id="distance" min="1" max="2000" value="12">
+      </label>
+      <label>Floor (0 = ground)
+        <input type="number" id="floor" min="0" max="30" value="1">
+      </label>
+      <label class="check"><input type="checkbox" id="packing" checked> Full packing service</label>
+      <label class="check"><input type="checkbox" id="storage"> 1 month storage</label>
+      <label class="check"><input type="checkbox" id="insurance"> Moving insurance</label>
+    </form>
+    <aside class="calc-result" aria-live="polite">
+      <h3>Your sample estimate</h3>
+      <p class="price" id="quotePrice">PKR 0</p>
+      <ul id="quoteBreakdown"></ul>
+      <a class="btn" href="#booking">Book with this quote</a>
+    </aside>
+  </div>
+</section>
+
+<section id="process" class="section">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>1. Get a quote</strong><span>Use the calculator or the booking form.</span></li>
+    <li><strong>2. We pack</strong><span>Boxes, wrapping and labels for every room.</span></li>
+    <li><strong>3. We move</strong><span>Safe loading, transport and unloading.</span></li>
+    <li><strong>4. Settle in</strong><span>Furniture placed where you want it.</span></li>
+  </ol>
+</section>
+
+<section id="booking" class="section alt">
+  <h2>Book your move</h2>
+  <p class="section-sub">Practice form — nothing is sent anywhere.</p>
+  <form id="bookingForm" class="form" novalidate>
+    <label>Your name <input type="text" id="bkName" placeholder="e.g. Ahmed Khan"></label>
+    <label>Phone <input type="tel" id="bkPhone" placeholder="e.g. 0300 1234567"></label>
+    <label>Moving from <input type="text" id="bkFrom" placeholder="Area / city"></label>
+    <label>Moving to <input type="text" id="bkTo" placeholder="Area / city"></label>
+    <label>Move date <input type="date" id="bkDate"></label>
+    <button class="btn" type="submit">Request booking</button>
+    <p class="form-msg" id="bookingMsg" role="status"></p>
+  </form>
+</section>
+
+<section id="faq" class="section">
+  <h2>Frequently asked questions</h2>
+  <div class="faq" id="faqList"></div>
+</section>
+
+<footer class="site-footer">
+  <p><strong>MovePack</strong> — a practice website built with HTML, CSS and JavaScript. All names, prices and numbers are sample data.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
